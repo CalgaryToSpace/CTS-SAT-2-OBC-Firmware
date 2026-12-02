@@ -2,7 +2,8 @@ use super::super::implementation::{config, demo, log, system};
 use cts2_obc_telecommands::definitions::{
     Parameter, ParameterType, ReadinessLevel, TelecommandDefinition,
 };
-use cts2_obc_telecommands::validators;
+
+use cts2_obc_telecommands::validator;
 
 // For now, each command has an appropriate validator
 // that checks whether the appropriate argument exists, its type, its range, etc.
@@ -18,7 +19,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
         num_parameters: 0,
         parameter_list: &[],
         readiness: ReadinessLevel::Operation,
-        validate: validators::no_args,
+        validate: validator::no_args,
     },
     TelecommandDefinition {
         name: "get_sys_uptime",
@@ -26,7 +27,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
         num_parameters: 0,
         parameter_list: &[],
         readiness: ReadinessLevel::Operation,
-        validate: validators::no_args,
+        validate: validator::no_args,
     },
     TelecommandDefinition {
         name: "get_config",
@@ -39,7 +40,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             constraints: None,
         }],
         readiness: ReadinessLevel::Operation,
-        validate: validators::get_config,
+        validate: validator::get_config,
     },
     TelecommandDefinition {
         name: "set_config",
@@ -62,7 +63,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             },
         ],
         readiness: ReadinessLevel::Operation,
-        validate: validators::set_config,
+        validate: validator::set_config,
     },
     TelecommandDefinition {
         name: "set_unix_time",
@@ -75,7 +76,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             constraints: None,
         }],
         readiness: ReadinessLevel::GroundUsage,
-        validate: validators::unix_milliseconds,
+        validate: validator::unix_milliseconds,
     },
     TelecommandDefinition {
         name: "get_unix_time",
@@ -83,7 +84,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
         num_parameters: 0,
         parameter_list: &[],
         readiness: ReadinessLevel::GroundUsage,
-        validate: validators::no_args,
+        validate: validator::no_args,
     },
     TelecommandDefinition {
         name: "get_all_config_variables_jsonl",
@@ -91,7 +92,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
         num_parameters: 0,
         parameter_list: &[],
         readiness: ReadinessLevel::Operation,
-        validate: validators::no_args,
+        validate: validator::no_args,
     },
     TelecommandDefinition {
         name: "get_obc_info",
@@ -99,7 +100,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
         num_parameters: 0,
         parameter_list: &[],
         readiness: ReadinessLevel::Operation,
-        validate: validators::no_args,
+        validate: validator::no_args,
     },
     TelecommandDefinition {
         name: "get_timestamp",
@@ -112,7 +113,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             constraints: None,
         }],
         readiness: ReadinessLevel::Operation,
-        validate: validators::timestamp_timea_log,
+        validate: validator::timestamp_timea_log,
     },
     TelecommandDefinition {
         name: "set_log_sink_enabled",
@@ -133,7 +134,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             },
         ],
         readiness: ReadinessLevel::Operation,
-        validate: validators::set_log_sink_enabled,
+        validate: validator::set_log_sink_enabled,
     },
     TelecommandDefinition {
         name: "get_log_sink_config",
@@ -146,7 +147,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             constraints: None,
         }],
         readiness: ReadinessLevel::Operation,
-        validate: validators::get_log_sink_config,
+        validate: validator::get_log_sink_config,
     },
     TelecommandDefinition {
         name: "get_log_system_config",
@@ -159,7 +160,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             constraints: None,
         }],
         readiness: ReadinessLevel::Operation,
-        validate: validators::get_log_system_config,
+        validate: validator::get_log_system_config,
     },
     TelecommandDefinition {
         name: "set_log_system_severity_mask",
@@ -180,7 +181,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             },
         ],
         readiness: ReadinessLevel::Operation,
-        validate: validators::set_log_system_severity_mask,
+        validate: validator::set_log_system_severity_mask,
     },
     TelecommandDefinition {
         name: "set_log_system_file_logging_enabled",
@@ -201,7 +202,7 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
             },
         ],
         readiness: ReadinessLevel::Operation,
-        validate: validators::set_log_system_file_logging_enabled,
+        validate: validator::set_log_system_file_logging_enabled,
     },
 ];
 

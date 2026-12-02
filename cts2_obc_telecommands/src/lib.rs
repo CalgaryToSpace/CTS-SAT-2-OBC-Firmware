@@ -18,7 +18,7 @@ pub use parser::{Telecommand, parse_telecommand};
 
 mod shared;
 
-pub mod validators;
+pub mod validator;
 
 // get reference to the global configuration store
 pub fn get_config_store() -> &'static ConfigStore {
