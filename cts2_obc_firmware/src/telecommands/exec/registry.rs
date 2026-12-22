@@ -21,6 +21,14 @@ pub const TELECOMMAND_DEFINITIONS: &[TelecommandDefinition] = &[
         validate: validators::no_args,
     },
     TelecommandDefinition {
+        name: "hello_toan",
+        exec: demo::run_hello_toan_telecommand,
+        num_parameters: 0,
+        parameter_list: &[],
+        readiness: ReadinessLevel::Operation,
+        validate: validators::no_args,
+    },
+    TelecommandDefinition {
         name: "get_sys_uptime",
         exec: system::get_sys_uptime_ms_telecommand,
         num_parameters: 0,
